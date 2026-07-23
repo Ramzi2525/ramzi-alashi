@@ -1,0 +1,250 @@
+.quick-view {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.quick-view[hidden] {
+  display: none;
+}
+
+.quick-view__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.5);
+  animation: quick-view-fade 0.25s ease;
+}
+
+.quick-view__dialog {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  width: min(640px, 100%);
+  max-height: min(720px, 90vh);
+  overflow-y: auto;
+  padding: 2.5rem;
+  font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  animation: quick-view-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes quick-view-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes quick-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-view__backdrop,
+  .quick-view__dialog {
+    animation: none;
+  }
+}
+
+.quick-view__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #141414;
+  cursor: pointer;
+}
+
+.quick-view__close:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+.quick-view__top {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.quick-view__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f4f4f2;
+}
+
+.quick-view__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.quick-view__loading {
+  padding-block: 2rem;
+  font-style: italic;
+  color: rgba(20, 20, 20, 0.6);
+}
+
+.quick-view__title {
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.quick-view__price {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.quick-view__description {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(20, 20, 20, 0.75);
+  margin-bottom: 1.75rem;
+}
+
+.quick-view__description p {
+  margin: 0;
+}
+
+.quick-view__option {
+  margin-bottom: 1.5rem;
+}
+
+.quick-view__option-label {
+  display: block;
+  font-size: 0.9375rem;
+  margin-bottom: 0.5rem;
+}
+
+.quick-view__swatch-list {
+  display: flex;
+  border: 1px solid #141414;
+}
+
+.quick-view__swatch {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  border: none;
+  background: #ffffff;
+  color: #141414;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
+
+.quick-view__swatch + .quick-view__swatch {
+  border-left: 1px solid #141414;
+}
+
+.quick-view__swatch-color {
+  width: 6px;
+  flex-shrink: 0;
+}
+
+.quick-view__swatch-label {
+  padding: 0.85rem 1rem;
+}
+
+.quick-view__swatch.is-selected {
+  background: #141414;
+  color: #ffffff;
+}
+
+.quick-view__swatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.quick-view__swatch:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: -3px;
+}
+
+.quick-view__select-wrapper {
+  position: relative;
+  border: 1px solid #141414;
+}
+
+.quick-view__select {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.85rem 2.5rem 0.85rem 1rem;
+  color: #141414;
+  cursor: pointer;
+}
+
+.quick-view__select:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: -3px;
+}
+
+.quick-view__select-chevron {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.quick-view__message {
+  font-size: 0.875rem;
+  margin: 0 0 1rem;
+}
+
+.quick-view__message--error {
+  color: #b91c1c;
+}
+
+.quick-view__message--success {
+  color: #146c2e;
+}
+
+.quick-view__add-to-cart {
+  width: 100%;
+  justify-content: center;
+  padding-block: 1rem;
+}
+
+.quick-view__add-to-cart:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.quick-view__add-to-cart:disabled::before {
+  display: none;
+}
+
+body.quick-view-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .quick-view {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .quick-view__dialog {
+    width: 100%;
+    max-height: 92vh;
+    padding: 2rem 1.5rem;
+  }
+}

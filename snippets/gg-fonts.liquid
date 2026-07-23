@@ -1,0 +1,45 @@
+{% comment %}
+  Renders the Jost @font-face declarations once. Safe to render in multiple
+  sections on the same page — duplicate @font-face rules are a no-op cost.
+{% endcomment %}
+<style>
+  @font-face {
+    font-family: "Jost";
+    src: url("{{ 'jost-400.woff2' | asset_url }}") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Jost";
+    src: url("{{ 'jost-400-italic.woff2' | asset_url }}") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Jost";
+    src: url("{{ 'jost-600.woff2' | asset_url }}") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Jost";
+    src: url("{{ 'jost-700.woff2' | asset_url }}") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Jost";
+    src: url("{{ 'jost-800.woff2' | asset_url }}") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>

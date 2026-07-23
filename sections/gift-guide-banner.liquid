@@ -1,0 +1,179 @@
+{{ 'section-gift-guide-banner.css' | asset_url | stylesheet_tag }}
+{% render 'gg-fonts' %}
+
+<section
+  class="gift-guide-banner"
+  style="
+    --gg-bg: {{ section.settings.background_color }};
+    --gg-bar-bg: {{ section.settings.top_bar_background }};
+    --gg-text: {{ section.settings.text_color }};
+    --gg-accent: {{ section.settings.accent_color }};
+    --gg-promo-bg: {{ section.settings.promo_background_color }};
+    --gg-promo-text: {{ section.settings.promo_text_color }};
+  "
+>
+  <div class="gift-guide-banner__bar">
+    <div class="gift-guide-banner__bar-inner page-width">
+      <button
+        type="button"
+        class="gift-guide-banner__menu-toggle"
+        aria-label="{{ 'accessibility.menu' | t: default: 'Menu' }}"
+        aria-expanded="false"
+        data-gift-guide-menu-toggle
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      {% if section.settings.wordmark_text != blank %}
+        <span class="gift-guide-banner__wordmark">{{ section.settings.wordmark_text }}</span>
+      {% endif %}
+
+      {% if section.settings.eyebrow_text != blank %}
+        <span class="gift-guide-banner__eyebrow-text">{{ section.settings.eyebrow_text }}</span>
+      {% endif %}
+
+      {% if section.settings.eyebrow_button_label != blank %}
+        <a
+          href="{{ section.settings.eyebrow_button_link | default: '#' }}"
+          class="gg-btn gg-btn--yellow"
+        >
+          <span class="gg-btn__label">{{ section.settings.eyebrow_button_label }}</span>
+          {% render 'gg-arrow-icon' %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="gift-guide-banner__hero page-width">
+    <div class="gift-guide-banner__illustration" aria-hidden="true">
+      {% if section.settings.illustration_image %}
+        {{
+          section.settings.illustration_image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '100vw',
+            widths: '750,1100,1500,1600',
+            class: 'gift-guide-banner__illustration-img'
+        }}
+      {% else %}
+        <picture>
+          {% if section.settings.illustration_image_mobile %}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ section.settings.illustration_image_mobile | image_url: width: 750 }}"
+            >
+          {% else %}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ 'gift-guide-illustration-mobile.svg' | asset_url }}"
+            >
+          {% endif %}
+
+          {% if section.settings.illustration_image_desktop %}
+            <img
+              src="{{ section.settings.illustration_image_desktop | image_url: width: 1600 }}"
+              alt=""
+              loading="eager"
+              fetchpriority="high"
+              class="gift-guide-banner__illustration-img"
+            >
+          {% else %}
+            <img
+              src="{{ 'gift-guide-illustration-desktop.svg' | asset_url }}"
+              alt=""
+              loading="eager"
+              fetchpriority="high"
+              class="gift-guide-banner__illustration-img"
+            >
+          {% endif %}
+        </picture>
+      {% endif %}
+    </div>
+
+    <div class="gift-guide-banner__content">
+      {% if section.settings.heading != blank %}
+        <h2 class="gift-guide-banner__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.body_text != blank %}
+        <div class="gift-guide-banner__body rte">{{ section.settings.body_text }}</div>
+      {% endif %}
+
+      {% if section.settings.primary_button_label != blank %}
+        <a
+          href="{{ section.settings.primary_button_link | default: '#' }}"
+          class="gg-btn gg-btn--dark"
+        >
+          <span class="gg-btn__label">{{ section.settings.primary_button_label }}</span>
+          {% render 'gg-arrow-icon' %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if section.settings.promo_text != blank %}
+    <div class="gift-guide-banner__promo">
+      <p class="gift-guide-banner__promo-text">{{ section.settings.promo_text }}</p>
+    </div>
+  {% endif %}
+</section>
+
+<script>
+  document.querySelectorAll('[data-gift-guide-menu-toggle]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.dispatchEvent(new CustomEvent('menu:open', { detail: { trigger: button } }));
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Gift Guide Banner",
+  "tag": "section",
+  "class": "section-gift-guide-banner",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "text", "id": "wordmark_text", "label": "Wordmark", "default": "TISSO VISON" },
+
+    { "type": "header", "content": "Top bar" },
+    { "type": "text", "id": "eyebrow_text", "label": "Eyebrow text", "default": "Find the ideal gift for your loved ones." },
+    { "type": "text", "id": "eyebrow_button_label", "label": "Top button label", "default": "Choose Gift" },
+    { "type": "url", "id": "eyebrow_button_link", "label": "Top button link" },
+
+    { "type": "header", "content": "Main content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Gift Guide" },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>"
+    },
+    { "type": "text", "id": "primary_button_label", "label": "Primary button label", "default": "Shop Now" },
+    { "type": "url", "id": "primary_button_link", "label": "Primary button link" },
+
+    { "type": "header", "content": "Illustration" },
+    { "type": "paragraph", "content": "Leave blank to use the default line-art illustration shipped with this section." },
+    { "type": "image_picker", "id": "illustration_image", "label": "Custom illustration (all breakpoints)" },
+    { "type": "image_picker", "id": "illustration_image_desktop", "label": "Custom illustration — desktop" },
+    { "type": "image_picker", "id": "illustration_image_mobile", "label": "Custom illustration — mobile" },
+
+    { "type": "header", "content": "Promo bar" },
+    { "type": "text", "id": "promo_text", "label": "Promo text", "default": "Sustainable, ethically made clothes in sizes XXS to 6XL" },
+    { "type": "color", "id": "promo_background_color", "label": "Promo background", "default": "#141414" },
+    { "type": "color", "id": "promo_text_color", "label": "Promo text color", "default": "#FFFFFF" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Hero background", "default": "#FFFFFF" },
+    { "type": "color", "id": "top_bar_background", "label": "Top bar background", "default": "#F4F4F2" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#141414" },
+    { "type": "color", "id": "accent_color", "label": "Accent (yellow)", "default": "#F4E409" }
+  ],
+  "presets": [
+    { "name": "Gift Guide Banner" }
+  ]
+}
+{% endschema %}

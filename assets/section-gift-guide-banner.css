@@ -1,0 +1,276 @@
+.gift-guide-banner {
+  --gg-font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+  background: var(--gg-bg);
+  color: var(--gg-text);
+  font-family: var(--gg-font);
+}
+
+
+.gift-guide-banner__bar {
+  background: var(--gg-bar-bg);
+}
+
+.gift-guide-banner__bar-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.gift-guide-banner__menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  padding: 0.25rem;
+  color: var(--gg-text);
+  cursor: pointer;
+}
+
+.gift-guide-banner__menu-toggle:focus-visible {
+  outline: 2px solid var(--gg-text);
+  outline-offset: 3px;
+}
+
+.gift-guide-banner__wordmark {
+  justify-self: start;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.gift-guide-banner__eyebrow-text {
+  justify-self: center;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: rgba(20, 20, 20, 0.72);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gift-guide-banner__bar .gg-btn {
+  justify-self: end;
+}
+
+
+.gift-guide-banner__hero {
+  position: relative;
+  display: grid;
+  padding-block: 1.5rem 4rem;
+}
+
+.gift-guide-banner__illustration {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.gift-guide-banner__illustration-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gift-guide-banner__content {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  justify-self: start;
+  max-width: 40rem;
+  margin-top: -8%;
+  position: relative;
+  z-index: 1;
+}
+
+.gift-guide-banner__heading {
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+}
+
+.gift-guide-banner__body {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(20, 20, 20, 0.78);
+  max-width: 42ch;
+  margin: 0 0 2rem;
+}
+
+.gift-guide-banner__body p {
+  margin: 0;
+}
+
+.gift-guide-banner__content .gg-btn {
+  font-size: 0.875rem;
+  padding: 1.05rem 1.85rem;
+}
+
+
+.gg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gg-btn:focus-visible {
+  outline: 2px solid var(--gg-text);
+  outline-offset: 3px;
+}
+
+.gg-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.gg-btn:hover::before,
+.gg-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.gg-btn--yellow {
+  color: #141414;
+  background: var(--gg-accent);
+}
+
+.gg-btn--yellow::before {
+  background: #141414;
+}
+
+.gg-btn--yellow:hover,
+.gg-btn--yellow:focus-visible {
+  color: var(--gg-accent);
+}
+
+.gg-btn--dark {
+  color: #ffffff;
+  background: #141414;
+}
+
+.gg-btn--dark::before {
+  background: var(--gg-accent);
+}
+
+.gg-btn--dark:hover,
+.gg-btn--dark:focus-visible {
+  color: #141414;
+}
+
+.gg-btn:hover {
+  transform: translateY(-1px);
+}
+
+.gg-btn__arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gg-btn:hover .gg-btn__arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-btn,
+  .gg-btn::before,
+  .gg-btn__arrow {
+    transition: none;
+  }
+
+  .gg-btn:hover {
+    transform: none;
+  }
+}
+
+
+.gift-guide-banner__promo {
+  background: var(--gg-promo-bg);
+  color: var(--gg-promo-text);
+  text-align: center;
+  padding-block: 0.85rem;
+}
+
+.gift-guide-banner__promo-text {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 989px) {
+  .gift-guide-banner__content {
+    margin-top: -5%;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .gift-guide-banner__bar-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-block: 0.875rem;
+  }
+
+  .gift-guide-banner__eyebrow-text,
+  .gift-guide-banner__bar .gg-btn {
+    display: none;
+  }
+
+  .gift-guide-banner__menu-toggle {
+    display: block;
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .gift-guide-banner__hero {
+    padding-block: 2rem 2.5rem;
+    text-align: center;
+  }
+
+  .gift-guide-banner__content {
+    grid-row: 2;
+    justify-self: center;
+    align-self: start;
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .gift-guide-banner__illustration {
+    grid-row: 3;
+    margin-top: -18%;
+  }
+
+  .gift-guide-banner__heading {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .gift-guide-banner__body {
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .gift-guide-banner__hero .gg-btn--dark {
+    position: relative;
+    z-index: 2;
+  }
+}
